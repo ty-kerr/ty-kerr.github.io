@@ -21,11 +21,7 @@ export const Process = () => {
           We streamline hiring so you can focus on growth.
         </p>
       </div>
-      <ol className="relative rounded-3xl bg-white px-5 pt-6 pb-1 lg:grid lg:grid-cols-7 lg:gap-2.5 lg:bg-transparent lg:p-0">
-        <div
-          aria-hidden="true"
-          className="bg-rail absolute top-10 bottom-10 left-[37px] w-0.5 lg:hidden"
-        />
+      <ol className="before:bg-rail relative rounded-3xl bg-white px-5 pt-6 pb-1 before:absolute before:top-10 before:bottom-10 before:left-[37px] before:w-0.5 lg:grid lg:grid-cols-7 lg:gap-2.5 lg:bg-transparent lg:p-0 lg:before:hidden">
         {processSteps.map((step, index) => (
           <li key={step} className={`${stepClass} lg:bg-white`}>
             <span className={`${markerClass} bg-brand text-white`}>

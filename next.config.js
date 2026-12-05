@@ -7,6 +7,7 @@ import "./src/env.js";
 /** @type {import("next").NextConfig} */
 const config = {
   reactStrictMode: true,
+  env: { BUILD_YEAR: String(new Date().getFullYear()) },
   output: "export",
   images: { unoptimized: true },
   trailingSlash: true,

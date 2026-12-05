@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import { contact } from "@/content";
 
@@ -30,6 +31,11 @@ const Icon = ({ path }: { path: string }) => (
 );
 
 export const Footer = () => {
+  // Start from the year in the prerendered HTML so the first client render
+  // matches it, then move to the visitor's current year.
+  const [year, setYear] = useState(process.env.BUILD_YEAR);
+  useEffect(() => setYear(String(new Date().getFullYear())), []);
+
   return (
     <footer
       id="contact"
@@ -80,10 +86,7 @@ export const Footer = () => {
               className="h-5 w-auto"
             />
           </span>
-          <span>
-            © {new Date().getFullYear()} Attenco Solutions Ltd. · Attention to
-            You
-          </span>
+          <span>© {year} Attenco Solutions Ltd. · Attention to You</span>
         </div>
       </div>
     </footer>
