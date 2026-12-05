@@ -1,15 +1,15 @@
 import { type AppType } from "next/app";
-import { Kantumruy_Pro } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import "@/styles/globals.css";
 
-const kantumruy = Kantumruy_Pro({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
 const MyApp: AppType = ({ Component, pageProps }) => {
   return (
-    <div className={kantumruy.className}>
+    <div className={jakarta.className}>
       <Component {...pageProps} />
     </div>
   );

@@ -1,44 +1,89 @@
 import Image from "next/image";
 
+import { contact } from "@/content";
+
+const rowClass = "flex items-start gap-3 [&>svg]:mt-0.5";
+
+const icons = {
+  phone:
+    "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z",
+  email: "M3 6h18v12H3zM3 7l9 6 9-6",
+  address:
+    "M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11zM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z",
+};
+
+const Icon = ({ path }: { path: string }) => (
+  <svg
+    aria-hidden="true"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="flex-none"
+  >
+    <path d={path} />
+  </svg>
+);
+
 export const Footer = () => {
   return (
     <footer
       id="contact"
-      className="flex flex-col items-center justify-between bg-[#122241] py-14 md:flex-row md:px-[60px] lg:px-[120px]"
+      className="bg-brand rounded-t-[32px] text-white md:rounded-t-[48px]"
     >
-      <div className="flex flex-col">
-        <Image
-          src="/Logo.webp"
-          alt="Attenco Solutions Logo"
-          width={260}
-          height={38}
-          className="cursor-pointer"
-          priority
-        />
-        <p className="mt-2 text-center text-sm text-white md:text-[16px] lg:text-left">
-          {`© ${new Date().getFullYear()} Attenco Solutions Ltd.`}
-          <br />
-          All rights reserved.
-        </p>
-      </div>
-      <div className="flex flex-col space-y-4 pt-4 lg:pt-0">
-        <h4 className="text-center text-lg font-semibold text-white md:text-xl">
-          Contact Information
-        </h4>
-        <div className="flex items-center space-x-2">
-          <img src="/sms.svg" alt="email" height={30} width={30} />
-          <p className="text-white md:text-lg">attencosolutions@gmail.com</p>
+      <div className="wrap flex flex-col gap-10 pt-10 pb-8 md:gap-12 md:pt-[72px] md:pb-10">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-12">
+          <div className="flex flex-col gap-5">
+            <h2 className="text-[30px] leading-[1.12] font-extrabold tracking-[-0.03em] md:text-5xl md:leading-[1.08]">
+              The best talent is just one conversation away.
+            </h2>
+            <p className="text-brand-pale leading-normal md:text-lg md:leading-[1.6]">
+              We&apos;d love to hear from you.
+            </p>
+            <a
+              href={contact.phoneHref}
+              className="flex items-center justify-center gap-2.5 rounded-full bg-white/15 px-6 py-3.5 font-semibold md:self-start"
+            >
+              <Icon path={icons.phone} />
+              <span className="md:hidden">Call us</span>
+              <span className="hidden md:inline">{contact.phone}</span>
+            </a>
+          </div>
+          <address className="text-brand-pale flex flex-col gap-3 text-sm leading-[1.6] not-italic md:text-[15px] lg:justify-self-end">
+            {/* Wider screens already show the number on the call button. */}
+            <a href={contact.phoneHref} className={`${rowClass} md:hidden`}>
+              <Icon path={icons.phone} />
+              {contact.phone}
+            </a>
+            <a href={`mailto:${contact.email}`} className={rowClass}>
+              <Icon path={icons.email} />
+              <span className="break-all">{contact.email}</span>
+            </a>
+            <p className={rowClass}>
+              <Icon path={icons.address} />
+              {contact.address}
+            </p>
+          </address>
         </div>
-        <div className="flex items-center space-x-2">
-          <img src="/call.svg" alt="phone number" height={30} width={30} />
-          <p className="text-white md:text-lg">094-351-6001</p>
-        </div>
-        <div className="flex items-start space-x-2">
-          <img src="/location.svg" alt="phone number" height={30} width={30} />
-          <p className="max-w-[246px] text-white md:text-lg">
-            3266-1 No.1010, Shinawatra Tower 3, 32nd floor, Viphavadi Rangsit
-            Road, Chatuchak, Bangkok, 10900
-          </p>
+        <div className="text-brand-pale flex flex-col items-start gap-4 border-t border-white/15 pt-8 text-[13px] md:flex-row md:items-center md:justify-between md:text-sm">
+          {/* The logo is blue and green, so it needs a light backing here. */}
+          <span className="rounded-full bg-white px-5 py-3">
+            <Image
+              src="/Logo.webp"
+              alt="Attenco"
+              width={500}
+              height={71}
+              className="h-5 w-auto"
+            />
+          </span>
+          <span>
+            © {new Date().getFullYear()} Attenco Solutions Ltd. · Attention to
+            You
+          </span>
         </div>
       </div>
     </footer>

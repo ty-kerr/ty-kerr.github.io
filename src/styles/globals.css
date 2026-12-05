@@ -1,6 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --color-cream: #f8f5ef;
+  --color-ink: #1d2433;
+  --color-muted: #555e70;
+  --color-brand: #3550a6;
+  --color-brand-pale: #d9e0f5;
+  --color-rail: #dde3f4;
+  --color-mist: #eef1fa;
+  --color-leaf: #5fa94d;
+  --color-leaf-dark: #2f6b22;
+  --color-leaf-ink: #10300a;
+  --color-mint: #e4f1de;
+  --color-highlight: #cde8c3;
+  --color-sand: #f6eedc;
+  --color-gold: #8a6a22;
+  --color-line: #ece6da;
+  --color-field: #e2dccf;
+
+  /* Below this width the desktop menu no longer fits on one line. */
+  --breakpoint-nav: 56.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Clears the sticky mobile header when jumping to a section. */
+    scroll-padding-top: 4rem;
+  }
+
+  @variant nav {
+    html {
+      scroll-padding-top: 0;
+    }
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @variant md {
+    padding-inline: 2.5rem;
+  }
 }
