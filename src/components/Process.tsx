@@ -1,4 +1,4 @@
-import { processOutcome, processSteps } from "@/content";
+import { useDictionary } from "@/i18n";
 
 // A vertical timeline on narrow screens, seven cards in a row on wide ones.
 const stepClass =
@@ -8,6 +8,8 @@ const markerClass =
 const labelClass = "pt-[7px] leading-[1.35] lg:pt-0 lg:text-[15px]";
 
 export const Process = () => {
+  const { process: text } = useDictionary();
+
   return (
     <section
       id="how"
@@ -15,14 +17,12 @@ export const Process = () => {
     >
       <div className="flex flex-col gap-2 md:gap-3.5">
         <h2 className="text-[30px] font-extrabold tracking-[-0.03em] md:text-5xl">
-          How we work
+          {text.heading}
         </h2>
-        <p className="text-muted md:text-lg">
-          We streamline hiring so you can focus on growth.
-        </p>
+        <p className="text-muted md:text-lg">{text.intro}</p>
       </div>
       <ol className="before:bg-rail relative rounded-3xl bg-white px-5 pt-6 pb-1 before:absolute before:top-10 before:bottom-10 before:left-[37px] before:w-0.5 lg:grid lg:grid-cols-7 lg:gap-2.5 lg:bg-transparent lg:p-0 lg:before:hidden">
-        {processSteps.map((step, index) => (
+        {text.steps.map((step, index) => (
           <li key={step} className={`${stepClass} lg:bg-white`}>
             <span className={`${markerClass} bg-brand text-white`}>
               {index + 1}
@@ -50,7 +50,7 @@ export const Process = () => {
           <span
             className={`${labelClass} text-leaf-dark lg:text-leaf-ink font-bold`}
           >
-            {processOutcome}
+            {text.outcome}
           </span>
         </li>
       </ol>

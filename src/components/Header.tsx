@@ -1,18 +1,21 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { navLinks } from "@/content";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { navIds } from "@/content";
+import { useDictionary } from "@/i18n";
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const { header } = useDictionary();
 
   return (
     <header
-      className="bg-cream/95 nav:static sticky top-0 z-20"
+      className="bg-cream/95 sticky top-0 z-20 lg:static"
       onKeyDown={(event) => event.key === "Escape" && closeMenu()}
     >
-      <div className="wrap nav:h-[88px] flex h-16 items-center justify-between gap-6">
+      <div className="wrap flex h-16 items-center justify-between gap-3 lg:h-[88px] lg:gap-6">
         <a href="#top" onClick={closeMenu}>
           <Image
             src="/Logo.webp"
@@ -20,35 +23,36 @@ export const Header = () => {
             width={500}
             height={71}
             priority
-            className="nav:h-[26px] h-5 w-auto"
+            className="h-4 w-auto min-[360px]:h-5 lg:h-[26px]"
           />
         </a>
-        <nav className="nav:flex hidden gap-2 rounded-full bg-white p-1.5 text-[15px] font-medium">
-          {navLinks.map((link) => (
+        <nav className="hidden gap-2 rounded-full bg-white p-1.5 text-[15px] font-medium lg:flex">
+          {navIds.map((id) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={id}
+              href={`#${id}`}
               className="hover:text-brand px-[18px] py-2.5"
             >
-              {link.label}
+              {header.nav[id]}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <LanguageSwitch className="hidden lg:flex" />
           <a
             href="#contact"
             onClick={closeMenu}
-            className="bg-ink nav:px-6 nav:py-3.5 nav:text-[15px] rounded-full px-4 py-[11px] text-sm font-semibold text-white"
+            className="bg-ink rounded-full px-4 py-[11px] text-sm font-semibold whitespace-nowrap text-white lg:px-6 lg:py-3.5 lg:text-[15px]"
           >
-            Let&apos;s talk
+            {header.cta}
           </a>
           <button
             type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? header.closeMenu : header.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="nav:hidden flex size-11 cursor-pointer items-center justify-center rounded-full bg-white"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-white lg:hidden"
           >
             <svg
               aria-hidden="true"
@@ -72,18 +76,21 @@ export const Header = () => {
       {menuOpen && (
         <nav
           id="mobile-menu"
-          className="nav:hidden absolute inset-x-5 top-16 flex flex-col rounded-3xl bg-white p-3 font-medium shadow-[0_16px_40px_rgba(29,36,51,0.18)]"
+          className="absolute inset-x-5 top-16 flex flex-col rounded-3xl bg-white p-3 font-medium shadow-[0_16px_40px_rgba(29,36,51,0.18)] lg:hidden"
         >
-          {navLinks.map((link) => (
+          {navIds.map((id) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={id}
+              href={`#${id}`}
               onClick={closeMenu}
               className="hover:text-brand px-4 py-3"
             >
-              {link.label}
+              {header.nav[id]}
             </a>
           ))}
+          <div className="bg-cream mt-2 self-start rounded-full">
+            <LanguageSwitch className="flex !bg-transparent" />
+          </div>
         </nav>
       )}
     </header>

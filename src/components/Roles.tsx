@@ -1,14 +1,17 @@
 import Image from "next/image";
 
 import { roleGroups } from "@/content";
+import { useDictionary } from "@/i18n";
 
 export const Roles = () => {
+  const { roles: text } = useDictionary();
+
   return (
     <section id="roles" className="wrap pb-12 md:pb-[72px]">
       <div className="flex flex-col gap-6 rounded-[28px] bg-white p-2.5 pb-7 md:gap-10 md:rounded-[40px] md:p-4 md:pb-14">
         <Image
           src="/image_line.webp"
-          alt="Professionals in different roles: a video meeting, a developer, an analyst, warehouse managers and an office administrator"
+          alt={text.imageAlt}
           width={2880}
           height={360}
           className="h-[130px] w-full rounded-[20px] object-cover object-[30%_50%] md:h-[clamp(140px,16vw,220px)] md:rounded-[28px] md:object-center"
@@ -16,19 +19,19 @@ export const Roles = () => {
         <div className="flex flex-col gap-6 px-2.5 md:gap-10 md:px-10">
           <div className="flex flex-col gap-2 md:gap-3">
             <h2 className="text-[26px] font-extrabold tracking-[-0.03em] md:text-[40px]">
-              Roles we recruit for
+              {text.heading}
             </h2>
             <p className="text-muted text-[15px] md:text-[17px]">
-              Technical, non-technical, and everything in between.
+              {text.intro}
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 md:gap-10">
             {roleGroups.map((group) => (
-              <div key={group.title} className="flex flex-col gap-3 md:gap-4">
+              <div key={group.id} className="flex flex-col gap-3 md:gap-4">
                 <h3
                   className={`text-sm font-bold md:text-[15px] ${group.headingTone}`}
                 >
-                  {group.title}
+                  {text.groups[group.id]}
                 </h3>
                 <ul className="flex flex-wrap gap-2 md:gap-2.5">
                   {group.roles.map((role) => (

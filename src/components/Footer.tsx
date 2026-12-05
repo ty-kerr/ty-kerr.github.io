@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import { contact } from "@/content";
+import { useDictionary } from "@/i18n";
 
 const rowClass = "flex items-start gap-3 [&>svg]:mt-0.5";
 
@@ -35,6 +36,7 @@ export const Footer = () => {
   // matches it, then move to the visitor's current year.
   const [year, setYear] = useState(process.env.BUILD_YEAR);
   useEffect(() => setYear(String(new Date().getFullYear())), []);
+  const { footer } = useDictionary();
 
   return (
     <footer
@@ -45,17 +47,17 @@ export const Footer = () => {
         <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-12">
           <div className="flex flex-col gap-5">
             <h2 className="text-[30px] leading-[1.12] font-extrabold tracking-[-0.03em] md:text-5xl md:leading-[1.08]">
-              The best talent is just one conversation away.
+              {footer.heading}
             </h2>
             <p className="text-brand-pale leading-normal md:text-lg md:leading-[1.6]">
-              We&apos;d love to hear from you.
+              {footer.intro}
             </p>
             <a
               href={contact.phoneHref}
               className="flex items-center justify-center gap-2.5 rounded-full bg-white/15 px-6 py-3.5 font-semibold md:self-start"
             >
               <Icon path={icons.phone} />
-              <span className="md:hidden">Call us</span>
+              <span className="md:hidden">{footer.call}</span>
               <span className="hidden md:inline">{contact.phone}</span>
             </a>
           </div>
@@ -71,7 +73,7 @@ export const Footer = () => {
             </a>
             <p className={rowClass}>
               <Icon path={icons.address} />
-              {contact.address}
+              <span lang="en">{contact.address}</span>
             </p>
           </address>
         </div>

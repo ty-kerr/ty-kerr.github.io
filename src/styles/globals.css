@@ -18,8 +18,8 @@
   --color-line: #ece6da;
   --color-field: #e2dccf;
 
-  /* Below this width the desktop menu no longer fits on one line. */
-  --breakpoint-nav: 56.25rem;
+  /* Width from which the three "why us" cards sit side by side. */
+  --breakpoint-trio: 56.25rem;
 }
 
 @layer base {
@@ -29,7 +29,7 @@
     scroll-padding-top: 4rem;
   }
 
-  @variant nav {
+  @variant lg {
     html {
       scroll-padding-top: 0;
     }
@@ -150,4 +150,17 @@
   100% {
     box-shadow: 0 0 0 22px rgb(53 80 166 / 0);
   }
+}
+
+/*
+ * Thai stacks marks above and below its letters, so it needs open line spacing
+ * and no tightened tracking. Unlayered on purpose, to win over the utilities.
+ */
+html:lang(th) :is(h1, h2, h3) {
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+html:lang(th) p {
+  line-height: 1.75;
 }

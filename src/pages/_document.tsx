@@ -1,8 +1,16 @@
-import { Head, Html, Main, NextScript } from "next/document";
+import {
+  Head,
+  Html,
+  Main,
+  NextScript,
+  type DocumentProps,
+} from "next/document";
 
-export default function Document() {
+import { localeFromRoute } from "@/i18n";
+
+export default function Document({ __NEXT_DATA__ }: DocumentProps) {
   return (
-    <Html lang="en">
+    <Html lang={localeFromRoute(__NEXT_DATA__.page)}>
       <Head>
         {/* Browsers pick the SVG when they support it and fall back to the bitmaps. */}
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
